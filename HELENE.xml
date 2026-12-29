@@ -1,0 +1,72 @@
+<mujoco model="MECH 522   |   HELENE">
+  <!-- HELENE robot arm. Six revolute joints. Dimensions in metres. -->
+  <!-- Joint positions and limits from the official helene_hw.urdf (TUDA-MUST, GPL-3.0). -->
+  <!-- Elbow offset and flange length from the CAD assembly. -->
+  <!-- The notebook prescribes the six joint angles. Gravity and contacts are disabled. -->
+  <compiler angle="degree" meshdir="meshes" balanceinertia="true" />
+  <option gravity="0 0 0" />
+  <visual>
+    <global azimuth="140" elevation="-20" />
+    <headlight ambient="0.35 0.36 0.38" diffuse="0.35 0.35 0.36" specular="0.1 0.1 0.1" />
+    <rgba haze="0.16 0.23 0.33 1" />
+  </visual>
+  <statistic extent="0.48" center="0.13 -0.01 0.19" />
+  <default>
+    <geom contype="0" conaffinity="0" />
+    <mesh scale="0.001 0.001 0.001" />
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.16 0.23 0.33" rgb2="0.036 0.064 0.122" width="256" height="256" />
+    <texture name="grid" type="2d" builtin="flat" mark="edge" rgb1="0.06 0.1 0.15" markrgb="0.16 0.25 0.33" width="256" height="256" />
+    <material name="floor" texture="grid" texrepeat="10 10" texuniform="true" />
+    <material name="blue" rgba="0.3 0.44 0.58 1" shininess="0.5" specular="0.4" />
+    <material name="black" rgba="0.13 0.14 0.16 1" shininess="0.5" specular="0.4" />
+    <material name="silver" rgba="0.7 0.76 0.82 1" shininess="0.5" specular="0.5" />
+    <mesh name="base" file="Komponente1.stl" />
+    <mesh name="link1" file="Komponente2.stl" />
+    <mesh name="link2" file="Komponente3.stl" />
+    <mesh name="link3" file="Komponente4.stl" />
+    <mesh name="link4" file="Komponente5.stl" />
+    <mesh name="link5" file="Komponente6.stl" />
+    <mesh name="link6" file="Flansch.stl" />
+  </asset>
+  <worldbody>
+    <light pos="0.4 -0.8 1.6" dir="-0.2 0.45 -1" type="directional" diffuse="0.6 0.6 0.58" specular="0.3 0.3 0.3" />
+    <light pos="0.5 1 1" dir="-0.2 -1 -0.6" type="directional" diffuse="0.3 0.35 0.45" castshadow="false" />
+    <geom type="plane" size="0 0 0.1" material="floor" />
+    <!-- The notebook positions the points of the path. -->
+    <replicate count="321">
+      <site name="path" pos="0 0 -0.1" size="0.002" rgba="0.13 0.75 1 1" />
+    </replicate>
+    <geom type="mesh" mesh="base" material="blue" />
+    <body name="link1" pos="0 0 0" euler="0 0 0">
+      <joint name="J1" axis="0 0 1" range="-159.86 159.86" />
+      <geom type="mesh" mesh="link1" material="black" />
+      <body name="link2" pos="0.020 0 0.145" euler="-90 0 0">
+        <joint name="J2" axis="0 0 1" range="-104.85 104.85" />
+        <geom type="mesh" mesh="link2" material="blue" />
+        <body name="link3" pos="0 -0.200 -0.00035" euler="0 0 180">
+          <joint name="J3" axis="0 0 1" range="0 160" />
+          <geom type="mesh" mesh="link3" material="black" />
+          <body name="link4" euler="-90 0 0">
+            <joint name="J4" axis="0 0 1" range="-166.16 166.16" />
+            <geom type="mesh" mesh="link4" material="blue" />
+            <body name="link5" pos="0 0 0.177" euler="90 0 0">
+              <joint name="J5" axis="0 0 1" range="-154.7 154.7" />
+              <geom type="mesh" mesh="link5" material="black" />
+              <body name="link6" euler="-90 0 0">
+                <joint name="J6" axis="0 0 1" range="-179.97 179.97" />
+                <geom type="mesh" mesh="link6" material="silver" />
+                <!-- Origin and axes of the flange -->
+                <site name="flange" pos="0 0 0.055" size="0.004" rgba="1 1 1 1" />
+                <site type="cylinder" fromto="0 0 0.055 0.045 0 0.055" size="0.0015" rgba="1 0.12 0.1 1" />
+                <site type="cylinder" fromto="0 0 0.055 0 0.045 0.055" size="0.0015" rgba="0.07 0.9 0.28 1" />
+                <site type="cylinder" fromto="0 0 0.055 0 0 0.1" size="0.0015" rgba="0.07 0.5 1 1" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

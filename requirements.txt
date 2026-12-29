@@ -1,0 +1,11 @@
+# Tested with Python 3.12
+# Install using: pip install -r requirements.txt
+# Open MECH522_HELENE.ipynb and run all cells.
+
+mujoco==4.2.0
+numpy==2.5.2
+sympy==1.14.0
+matplotlib==3.11.2
+roboticstoolbox-python==1.6.0
+spatialmath-python==1.1.19
+jupyterlab
